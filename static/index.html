@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice QC Console</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Invoice Quality Control Console</h1>
+            <p class="subtitle">Extract and validate invoice data from PDFs</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section card">
+                <h2>Upload & Process</h2>
+                
+                <div class="upload-area" id="upload-area">
+                    <input type="file" id="pdf-files" multiple accept=".pdf" hidden>
+                    <div class="upload-placeholder">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Click or drag PDF files here</p>
+                        <span class="file-info">Supports multiple PDF invoices</span>
+                    </div>
+                    <div id="file-list" class="file-list"></div>
+                </div>
+                <button id="process-pdfs-btn" class="btn btn-primary" disabled>
+                    Process PDFs
+                </button>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing invoices...</p>
+            </div>
+
+            <!-- Summary Section -->
+            <section id="summary-section" class="summary-section card" style="display: none;">
+                <h2>Validation Summary</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-count">0</div>
+                        <div class="stat-label">Total Invoices</div>
+                    </div>
+                    <div class="stat-card valid">
+                        <div class="stat-value" id="valid-count">0</div>
+                        <div class="stat-label">✓ Valid</div>
+                    </div>
+                    <div class="stat-card invalid">
+                        <div class="stat-value" id="invalid-count">0</div>
+                        <div class="stat-label">✗ Invalid</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="success-rate">0%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+
+                <div id="error-breakdown" class="error-breakdown" style="display: none;">
+                    <h3>Error Breakdown</h3>
+                    <div id="error-list"></div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section card" style="display: none;">
+                <div class="results-header">
+                    <h2>Invoice Results</h2>
+                    <div class="filter-controls">
+                        <label>
+                            <input type="checkbox" id="filter-invalid" checked>
+                            Show Invalid Only
+                        </label>
+                        <select id="export-format" class="export-select">
+                            <option value="json">JSON Format</option>
+                            <option value="csv">CSV Format</option>
+                        </select>
+                        <button id="export-btn" class="btn btn-secondary">Export Report</button>
+                    </div>
+                </div>
+                
+                <div id="results-table-container"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Invoice QC API v1.0.0 | <a href="/docs" target="_blank">API Documentation</a></p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js?v=5"></script>
+</body>
+</html>

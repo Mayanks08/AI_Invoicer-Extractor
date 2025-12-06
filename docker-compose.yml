@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  invoice-qc:
+    build: .
+    container_name: invoice-qc-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./pdfs:/data/pdfs
+      - ./reports:/data/reports
+    environment:
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
